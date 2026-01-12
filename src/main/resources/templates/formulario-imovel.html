@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Novo Imóvel</title>
+</head>
+<body>
+
+<h1>Cadastrar Novo Imóvel</h1>
+<a href="/imoveis/novo"> + Novo Imóvel</a>
+<br/><br/>
+
+<form th:action="@{/imoveis/salvar}" th:object="${imovel}" method="post">
+
+    <input type="hidden" th:field="*{id}" />
+
+    <label>Endereço:</label>
+    <input type="text" th:field="*{logradouro}" required /> <br/><br/>
+
+    <label>Bairro:</label>
+    <input type="text" th:field="*{bairro}" /> <br/><br/>
+
+    <label>Valor Aluguel:</label>
+    <input type="number" step="0.01" th:field="*{valorAluguel}" /> <br/><br/>
+
+    <label>Quartos:</label>
+    <input type="number" th:field="*{quartos}" /> <br/><br/>
+
+    <label>Está Disponível?</label>
+    <input type="checkbox" th:field="*{disponivel}" /> <br/><br/>
+
+    <button type="submit">Salvar Imóvel</button>
+
+
+</form>
+
+<br/>
+<a href="/imoveis">Voltar para a lista</a>
+
+</body>
+</html>

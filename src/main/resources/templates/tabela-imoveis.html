@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Sistema Imobiliária</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<h1>Imóveis Disponíveis</h1>
+
+<a href="/imoveis/novo" style="font-size: 20px; font-weight: bold;">+ Cadastrar Novo Imóvel</a>
+<br/><br/>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Bairro</th>
+        <th>Endereço</th>
+        <th>Preço</th>
+        <th>Quartos</th>
+        <th>Ações</th> </tr>
+    </thead>
+    <tbody>
+    <tr th:each="imovel : ${listaImoveis}">
+        <td th:text="${imovel.id}">1</td>
+        <td th:text="${imovel.bairro}">Centro</td>
+        <td th:text="${imovel.logradouro}">Rua X</td>
+        <td th:text="${imovel.valorAluguel}">1000.00</td>
+        <td th:text="${imovel.quartos}">2</td>
+
+        <td>
+            <a th:href="@{/imoveis/editar/{id}(id=${imovel.id})}"
+               style="color: blue; margin-right: 10px;">Editar</a>
+
+            <a th:href="@{/imoveis/remover/{id}(id=${imovel.id})}"
+               style="color: red;">Excluir</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
