@@ -1,6 +1,7 @@
 package com.IdeaProjects.projetoImob.controller;
 
 import com.IdeaProjects.projetoImob.model.Imovel;
+import com.IdeaProjects.projetoImob.repository.ClienteRepository;
 import com.IdeaProjects.projetoImob.repository.ImovelRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -14,6 +15,9 @@ public class ImovelController {
 
     @Autowired
     private ImovelRepository imovelRepository;
+
+    @Autowired
+    private ClienteRepository clienteRepository;
 
     @GetMapping("/imoveis") // Define a URL: http://localhost:8080/imoveis
     public String listarImoveis(Model model) {
@@ -30,6 +34,7 @@ public class ImovelController {
     public String exibirFormulario(Model model) {
         // Passamos um objeto vazio para o formulário preencher
         model.addAttribute("imovel", new Imovel());
+        model.addAttribute("listaClientes", clienteRepository.findAll());
         return "formulario-imovel";
     }
     // 4. Rota para DELETAR um imóvel
@@ -47,8 +52,8 @@ public class ImovelController {
         // .findById(id) busca no banco.
         // .get() pega o objeto real de dentro da caixa "Optional"
         Imovel imovelExistente = imovelRepository.findById(id).get();
-
         model.addAttribute("imovel", imovelExistente); // Manda o imóvel cheio para a tela
+        model.addAttribute("listaClientes", clienteRepository.findAll());
         return "formulario-imovel"; // Abre a MESMA tela de cadastro, mas agora com dados
     }
 

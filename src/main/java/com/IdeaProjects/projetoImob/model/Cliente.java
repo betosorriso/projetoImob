@@ -1,10 +1,22 @@
 package com.IdeaProjects.projetoImob.model; // Confira se o pacote bate com sua pasta
 
-import jakarta.persistence.*; // Importa as anotações do Banco de Dados
+// Importa as anotações do Banco de Dados
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data // Gera Getters, Setters, ToString, HashCode...
+@NoArgsConstructor
+@AllArgsConstructor
 @Entity // Cria a tabela "cliente" no banco
+
+
 public class Cliente {
 
     @Id
@@ -12,10 +24,8 @@ public class Cliente {
     private Long id;
 
     private String nome;
-
     @Column(unique = true) // Regra de Banco: Não aceita dois clientes com mesmo CPF
     private String cpf;
-
     private String email;
     private String telefone;
 
